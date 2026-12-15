@@ -1,81 +1,20 @@
-name: Deploy website
+name: Deploy website to Hostinger VPS
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: deploy-production
-  cancel-in-progress: false
+    branches: [main]
+  workflow_dispatch: {}   # lets you re-run a deploy manually from the Actions tab
 
 jobs:
   deploy:
-    name: Deploy to S3 and CloudFront
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      id-token: write
-    env:
-      AWS_REGION: ${{ vars.AWS_REGION }}
-      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
-      S3_BUCKET: ${{ vars.S3_BUCKET }}
-      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
-    defaults:
-      run:
-        shell: bash
-
     steps:
-      - name: Check deployment configuration
-        run: |
-          : "${AWS_REGION:?Set the AWS_REGION repository variable}"
-          : "${AWS_ROLE_ARN:?Set the AWS_ROLE_ARN repository variable}"
-          : "${S3_BUCKET:?Set the S3_BUCKET repository variable}"
-          : "${CLOUDFRONT_DISTRIBUTION_ID:?Set the CLOUDFRONT_DISTRIBUTION_ID repository variable}"
+      - name: Check out code
+        uses: actions/checkout@v5
 
-      - name: Check out website
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Deploy with Hostinger
+        uses: hostinger/deploy-action@v1
         with:
-          persist-credentials: false
-
-      - name: Prepare website files
-        run: |
-          mkdir -p "$RUNNER_TEMP/site/assets"
-          cp index.html styles.css script.js "$RUNNER_TEMP/site/"
-          rsync -a --exclude '.DS_Store' assets/ "$RUNNER_TEMP/site/assets/"
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
-        with:
-          role-to-assume: ${{ env.AWS_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
-          role-session-name: GitHubActions-${{ github.run_id }}
-
-      - name: Upload website files
-        run: |
-          aws s3 sync "$RUNNER_TEMP/site/" "s3://$S3_BUCKET/" \
-            --exclude 'index.html' \
-            --delete \
-            --cache-control 'no-cache' \
-            --only-show-errors
-          aws s3 cp "$RUNNER_TEMP/site/index.html" "s3://$S3_BUCKET/index.html" \
-            --cache-control 'no-cache' \
-            --content-type 'text/html; charset=utf-8' \
-            --only-show-errors
-
-      - name: Refresh CloudFront cache
-        run: |
-          invalidation_id=$(aws cloudfront create-invalidation \
-            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
-            --paths '/*' \
-            --query 'Invalidation.Id' \
-            --output text)
-          aws cloudfront wait invalidation-completed \
-            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
-            --id "$invalidation_id"
+          api-key: ${{ secrets.HOSTINGER_API_KEY }}
+          virtual-machine: ${{ vars.HOSTINGER_VM_ID }}
+          project-name: website
