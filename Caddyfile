@@ -1,0 +1,14 @@
+# Caddy serves your site and gets free HTTPS certificates automatically.
+{$SITE_DOMAIN}, www.{$SITE_DOMAIN} {
+	# Send www to the bare domain
+	@www host www.{$SITE_DOMAIN}
+	redir @www https://{$SITE_DOMAIN}{uri} permanent
+
+	# yourbrand.com/shop -> the Odoo shop
+	redir /shop {$SHOP_URL} temporary
+	redir /shop/* {$SHOP_URL}{uri} temporary
+
+	root * /srv
+	encode gzip zstd
+	file_server
+}
