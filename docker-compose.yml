@@ -8,7 +8,6 @@ services:
       - "443:443/udp"
     environment:
       - SITE_DOMAIN=${SITE_DOMAIN}
-      - SHOP_URL=${SHOP_URL}
     volumes:
       - caddy_data:/data      # keeps HTTPS certificates between deploys
       - caddy_config:/config
