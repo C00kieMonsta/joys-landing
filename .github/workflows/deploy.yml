@@ -20,4 +20,3 @@ jobs:
           project-name: website
           environment-variables: |
             SITE_DOMAIN=${{ vars.SITE_DOMAIN }}
-            SHOP_URL=${{ vars.SHOP_URL }}
