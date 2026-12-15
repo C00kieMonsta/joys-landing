@@ -5,8 +5,7 @@
 	redir @www https://{$SITE_DOMAIN}{uri} permanent
 
 	# yourbrand.com/shop -> the Odoo shop
-	redir /shop {$SHOP_URL} temporary
-	redir /shop/* {$SHOP_URL}{uri} temporary
+
 
 	root * /srv
 	encode gzip zstd
