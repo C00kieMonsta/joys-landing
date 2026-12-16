@@ -226,6 +226,7 @@ h1 {
 }
 .stamp svg { width: 100%; fill: currentColor }
 .stamp text { font-weight: 630; font-size: 15.5px; letter-spacing: 2.6px; text-anchor: middle }
+.stamp text:lang(nl) { font-size: 14px; letter-spacing: 1.4px }
 
 .ribbon {
   display: flex;
@@ -374,6 +375,19 @@ footer { background: var(--ink); color: var(--paper) }
 .contact, .footer-links { display: flex; align-items: center; gap: 3vw }
 .contact { justify-content: space-between; padding-block: 6vw }
 .contact h2 { font-size: min(5.5vw, 88px) }
+.lang {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(248 246 239 / 45%);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 570;
+  letter-spacing: .02em;
+  line-height: 1;
+}
+.lang a { padding: .7em .75em; border-radius: 100px; transition: background .2s, color .2s }
+.lang a[aria-current] { background: var(--paper); color: var(--ink) }
 .contact .pill { background: var(--paper); color: var(--ink); gap: .65em }
 .footer-links {
   padding-block: 2.5vw;
@@ -383,7 +397,8 @@ footer { background: var(--ink); color: var(--paper) }
 }
 footer .pill:focus-visible { outline-color: var(--paper) }
 .footer-links .brand { width: 7em; filter: brightness(0) invert(1) }
-.footer-links p { margin-right: auto }
+.footer-links p { white-space: nowrap }
+.legal { display: flex; gap: 1.6em; margin: 0 auto 0 0; padding: 0; list-style: none; opacity: .75 }
 .footer-links a, .shop-link { display: inline-flex; gap: .35em; align-items: center }
 
 html:has(dialog[open]) { overflow: hidden }
@@ -428,6 +443,8 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .switcher .round:hover { background: var(--ink); color: var(--paper); border-color: var(--ink) }
   .spin:hover .icon { scale: 1.18 }
   .scene a:is(:hover, :focus-visible) { scale: 1.04; z-index: 3 }
+  .footer-links .lang a:hover { text-decoration: none; background: rgb(248 246 239 / 15%) }
+  .footer-links .lang a[aria-current]:hover { background: var(--paper) }
   .footer-links a:hover { text-decoration: underline; text-underline-offset: .25em }
 }
 
@@ -559,6 +576,8 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .contact h2 { font-size: min(9vw, 52px) }
   .footer-links { display: grid; grid-template-columns: 1fr auto; gap: 20px; font-size: 14px }
   .footer-links p { grid-area: 2 / 1 }
+  .footer-links .lang { grid-area: 4 / 1 / 5 / -1; justify-self: start }
+  .legal { grid-area: 3 / 1 / 4 / -1; gap: 1.4em }
   .footer-links a:not(.brand) { justify-self: end }
   .recipe { max-width: 470px }
   .recipe-inner { display: block }
@@ -637,4 +656,64 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
       from { transform: translateY(3%) scale(.94) }
     }
   }
+}
+
+/* Legal pages: sales terms and privacy policy */
+.legal-header { display: flex; justify-content: space-between }
+.back { display: inline-flex; align-items: center; gap: .55em; font-size: clamp(15px, 1.17vw, 19px); font-weight: 520 }
+.back .icon { rotate: 180deg }
+.legal-page { padding: calc(var(--header) + clamp(24px, 4vw, 64px)) 0 clamp(72px, 8vw, 120px) }
+.legal-page article { width: min(87.5%, 780px); margin-inline: auto; color: var(--body) }
+.legal-page h1 { font-size: clamp(44px, 5vw, 72px); color: var(--ink); white-space: normal; text-wrap: balance; }
+.legal-page .updated { margin-top: 1.4em; font-size: 15px }
+.legal-page .lead { margin-top: 1.6em; font-size: clamp(18px, 1.4vw, 21px); color: var(--ink) }
+.legal-page section { margin-top: 2.6em; padding-top: 2.2em; border-top: 1px solid var(--rule) }
+.legal-page h2 { font-size: clamp(23px, 2vw, 30px); line-height: 1.15; color: var(--ink); margin-bottom: .7em }
+.legal-page p + p, .legal-page ul { margin-top: .9em }
+.legal-page ul { padding-left: 1.2em }
+.legal-page li + li { margin-top: .35em }
+.legal-page a { text-decoration: underline; text-underline-offset: .2em }
+@media (max-width: 740px) {
+  .legal-page article { width: 90% }
+  .legal-page h1 { font-size: clamp(36px, 10.5vw, 46px) }
+  .legal-page p, .legal-page li { font-size: 16.5px }
+  .back { font-size: 15px }
+}
+/* Pre-launch page */
+.teaser .soon {
+  display: inline-block;
+  margin: 0 0 clamp(20px, 2vw, 32px);
+  padding: .7em 1.2em;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  font-size: clamp(12px, .95vw, 15px);
+  font-weight: 570;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  max-width: none;
+}
+.teaser .primary { gap: .8em }
+.teaser .primary .diagonal { margin-left: .6em }
+.teaser .note { display: block; margin-top: 1.2em; font-size: 15px; color: var(--body) }
+.teaser .footer-links { padding-block: 28px }
+@media (max-width: 740px) {
+  .teaser .legal-header .locate { display: inline-flex }
+  .teaser .intro p.soon { margin: 0 auto 22px; font-size: 12px }
+  .teaser .note { font-size: 14px; max-width: 22em; margin-inline: auto }
+  .teaser .footer-links .lang { grid-area: 1 / 2; justify-self: end }
+  .teaser .footer-links .legal { grid-area: 3 / 1; justify-self: start }
+}
+.teaser .actions { display: flex; flex-wrap: wrap; gap: 12px }
+.teaser .follow { background: transparent; color: var(--ink); border: 1px solid var(--ink); gap: .65em }
+.teaser .finder .soon { margin: 0 }
+/* "Où nous trouver" shows a little joke on hover until launch */
+.swap > span + span { display: none }
+@media (hover: hover) {
+  .teaser .follow:hover { background: var(--ink); color: var(--paper) }
+  .locate:hover .swap > span:first-child { display: none }
+  .locate:hover .swap > span + span { display: inline }
+}
+@media (max-width: 740px) {
+  .teaser .actions { justify-content: center }
 }

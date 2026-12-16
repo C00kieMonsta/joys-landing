@@ -4,8 +4,17 @@
 	@www host www.{$SITE_DOMAIN}
 	redir @www https://{$SITE_DOMAIN}{uri} permanent
 
-	# yourbrand.com/shop -> the Odoo shop
-
+	# Language versions and legal pages are flat files in the repo root.
+	redir /nl /nl/
+	redir /en /en/
+	redir /confidentialite /confidentialite/
+	redir /nl/privacy /nl/privacy/
+	redir /en/privacy /en/privacy/
+	rewrite /nl/ /nl.html
+	rewrite /en/ /en.html
+	rewrite /nl/privacy/ /privacy-nl.html
+	rewrite /en/privacy/ /privacy-en.html
+	rewrite /confidentialite/ /confidentialite.html
 
 	root * /srv
 	encode gzip zstd

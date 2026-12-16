@@ -1,3 +1,12 @@
+const assets = new URL('assets/', document.currentScript.src);
+
+// Remember the language a visitor picks.
+document.querySelectorAll('.lang a').forEach(link => {
+  link.addEventListener('click', () => {
+    try { localStorage.setItem('joys-lang', link.dataset.lang) } catch (error) {}
+  });
+});
+
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#navigation');
 
@@ -80,7 +89,7 @@ function loadLabels() {
     label.onload = () => {
       if (key === explorer.dataset.active) drawLabel(angle);
     };
-    label.src = 'assets/etiquette-' + key + '.webp';
+    label.src = new URL('etiquette-' + key + '.webp', assets);
   }
 }
 

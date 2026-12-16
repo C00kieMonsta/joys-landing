@@ -4,13 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
-  <meta name="description" content="Découvrez Joy’s, le kombucha vivant brassé en Belgique. Deux recettes fruitées et peu sucrées, citron et gingembre ou mangue et curcuma.">
+  <meta name="description" content="Joy’s, le kombucha vivant brassé en Belgique, arrive début 2027. Deux recettes fruitées et peu sucrées : citron et gingembre, mangue et curcuma.">
   <title>Joy’s Kombucha | Let life sparkle.</title>
+  <link rel="canonical" href="https://joyskombucha.be/">
+  <link rel="alternate" hreflang="fr" href="https://joyskombucha.be/">
+  <link rel="alternate" hreflang="nl" href="https://joyskombucha.be/nl/">
+  <link rel="alternate" hreflang="en" href="https://joyskombucha.be/en/">
+  <link rel="alternate" hreflang="x-default" href="https://joyskombucha.be/">
+  <script>
+    // Visitors who picked Dutch or English before land on that version again.
+    try {
+      const saved = localStorage.getItem('joys-lang');
+      if ((saved === 'nl' || saved === 'en') && !location.hash) location.replace('/' + saved + '/');
+    } catch (error) {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/smile.svg">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body id="accueil">
+<body id="accueil" class="teaser">
   <svg aria-hidden="true" class="definitions" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <!-- Both original mockups share a silhouette. The second subpath cuts out the ring pull. -->
@@ -52,13 +64,11 @@
       <a href="#kombucha">Le kombucha</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="nav-shop" href="https://shop.joyskombucha.be">Shop</a>
     </nav>
     <div class="header-actions">
       <button class="pill locate" data-dialog="trouver" aria-haspopup="dialog">
-        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Où nous trouver
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="swap"><span>Où nous trouver</span><span aria-hidden="true">Ça fermente encore…</span></span>
       </button>
-      <a class="pill shop" href="https://shop.joyskombucha.be">Shop</a>
     </div>
   </header>
 
@@ -66,11 +76,17 @@
     <section class="hero" aria-labelledby="titre">
       <div class="frame hero-inner">
         <div class="intro">
+          <p class="soon">Bientôt disponible · Début 2027</p>
           <h1 id="titre" lang="en">Let life<br> <em>sparkle.</em></h1>
           <p>Un kombucha vivant, brassé en Belgique avec du thé, des fruits et du temps.</p>
-          <a class="pill primary" href="#saveurs">
-            Découvrir nos saveurs<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
+          <div class="actions">
+            <a class="pill primary" href="#saveurs">
+              Découvrir nos saveurs<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="pill primary follow" href="https://www.instagram.com/joyskombucha/">
+              <svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Suivre @joyskombucha
+            </a>
+          </div>
         </div>
 
         <div class="showcase">
@@ -226,7 +242,7 @@
         </details>
         <details>
           <summary>Où peut-on trouver Joy’s ?</summary>
-          <p>Indiquez-nous votre commune sur <a href="https://www.instagram.com/joyskombucha/">Instagram</a> pour connaître les points de vente près de chez vous. Vous pouvez aussi consulter <a href="https://shop.joyskombucha.be">notre boutique en ligne</a>.</p>
+          <p>Joy’s arrive début 2027. Suivez-nous sur <a href="https://www.instagram.com/joyskombucha/">Instagram</a> pour savoir où et quand le trouver.</p>
         </details>
       </div>
     </section>
@@ -244,7 +260,14 @@
       <div class="footer-links">
         <a class="brand" href="#accueil" aria-label="Joy’s Kombucha, accueil"><img src="assets/joys.svg" width="144" height="55" alt="Joy’s Kombucha"></a>
         <p>© 2026 Joy’s Kombucha</p>
-        <a href="https://shop.joyskombucha.be">La boutique <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <ul class="legal">
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+        </ul>
+        <div class="lang" role="group" aria-label="Langue">
+          <a href="/" lang="fr" hreflang="fr" aria-label="Français" aria-current="page" data-lang="fr">FR</a>
+          <a href="/nl/" lang="nl" hreflang="nl" aria-label="Nederlands" data-lang="nl">NL</a>
+          <a href="/en/" lang="en" hreflang="en" aria-label="English" data-lang="en">EN</a>
+        </div>
         <a href="#accueil">Haut de page <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -254,10 +277,9 @@
     <form method="dialog"><button class="round close" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></form>
     <div class="finder">
       <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
-      <h2 id="trouver-title">Joy’s près de chez vous</h2>
-      <p>Envoyez-nous le nom de votre commune sur Instagram pour connaître les points de vente les plus proches.</p>
-      <a class="pill" href="https://www.instagram.com/joyskombucha/"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Écrire à @joyskombucha</a>
-      <a class="shop-link" href="https://shop.joyskombucha.be">Voir la boutique en ligne <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h2 id="trouver-title">Ça fermente encore…</h2>
+      <p>On arrive début 2027. Suivez-nous sur Instagram pour ne rien rater.</p>
+      <a class="pill" href="https://www.instagram.com/joyskombucha/"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Suivre @joyskombucha</a>
     </div>
   </dialog>
 
