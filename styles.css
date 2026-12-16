@@ -122,6 +122,9 @@ h1 em, h2 em {
   background: transparent;
   color: var(--ink);
 }
+.header-actions { justify-self: end; display: flex; align-items: center; gap: 10px }
+.shop { padding: .84em 1.32em; border: 1px solid var(--ink) }
+.site-header nav a.nav-shop { display: none }
 .menu { display: none }
 
 /* The cans and ingredients use a shared 700 by 660 coordinate system. */
@@ -418,6 +421,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   summary:hover, details a:hover, .shop-link:hover { color: #71695d }
   .pill:hover, .round:hover { background: var(--body); color: white }
   .locate:hover { background: var(--ink) }
+  .shop:hover { border-color: var(--body) }
   .contact .pill:hover { background: var(--sand); color: var(--ink) }
   .pill:hover .down { translate: 0 3px }
   .stamp:hover { rotate: -9deg }
@@ -431,8 +435,9 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .frame { width: 90% }
   .qualities { font-size: 11px; letter-spacing: .03em }
   .qualities li { gap: .55em }
-  .site-header nav { gap: 24px }
-  .locate { font-size: 15px }
+  .site-header { grid-template-columns: auto 1fr auto; column-gap: 20px }
+  .site-header nav { gap: 24px; justify-self: center }
+  .locate, .shop { font-size: 15px }
   .intro p { max-width: 95% }
   .tasting .pill { padding-inline: .95em; gap: .45em; font-size: 14px }
   .switcher .round { width: 44px }
@@ -496,9 +501,11 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
 
 @media (max-width: 740px) {
   :root { --header: 76px }
+  .header-actions .shop { display: none }
+  .site-header nav a.nav-shop { display: block }
   .site-header { gap: 10px }
   .brand { width: clamp(86px, 24vw, 105px) }
-  .locate { font-size: 14px; padding: .9em 1.1em; gap: .45em }
+  .locate, .shop { font-size: 14px; padding: .9em 1.1em; gap: .45em }
   .hero { background: radial-gradient(ellipse 70% 38% at 50% 77%, #ede6d7, transparent 95%) }
   .hero-inner { display: flex; flex-direction: column; height: auto; max-height: none; padding: 26px 0 22px }
   .intro { text-align: center }
