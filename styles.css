@@ -15,11 +15,11 @@
 }
 
 :root {
-  --ink: #26221e;
-  --body: #4a453e;
-  --paper: #f8f6ef;
-  --sand: #efebe1;
-  --rule: rgb(38 34 30 / 23%);
+  --ink: #5e2a1e;
+  --body: #6e5245;
+  --paper: #f6efe3;
+  --sand: #e9ddc8;
+  --rule: rgb(94 42 30 / 22%);
   --header: clamp(90px, 7.8vw, 128px);
   --ribbon: clamp(78px, 6.6vw, 106px);
 }
@@ -62,6 +62,7 @@ h1, h2, h3 {
 }
 h2 { font-size: clamp(50px, 5.65vw, 94px) }
 h1 em, h2 em {
+  color: #c8692f;
   font: italic 400 1.15em/.8 "Instrument Serif", Georgia, serif;
   letter-spacing: -.018em;
 }
@@ -130,7 +131,7 @@ h1 em, h2 em {
 /* The cans and ingredients use a shared 700 by 660 coordinate system. */
 .hero {
   padding-top: var(--header);
-  background: radial-gradient(ellipse 44% 67% at 74% 58%, #ede6d7, transparent 95%);
+  background: radial-gradient(ellipse 40% 60% at 74% 56%, #ead9bd, transparent 90%);
   overflow: hidden;
 }
 .hero-inner {
@@ -250,14 +251,14 @@ h1 {
 
 .section { padding-block: clamp(88px, 8.3vw, 145px) }
 .flavours {
-  --bg: #f0ecdf;
+  --bg: #e9ddc8;
   position: relative;
   background: var(--bg);
   transition: background-color .6s;
   overflow: clip;
   touch-action: pan-y pinch-zoom;
 }
-.flavours[data-active="mangue"] { --bg: #f1e7df }
+.flavours[data-active="mangue"] { --bg: #ecdacb }
 .explorer {
   display: grid;
   grid-template-columns: 35% 36% 29%;
@@ -443,7 +444,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .switcher .round:hover { background: var(--ink); color: var(--paper); border-color: var(--ink) }
   .spin:hover .icon { scale: 1.18 }
   .scene a:is(:hover, :focus-visible) { scale: 1.04; z-index: 3 }
-  .footer-links .lang a:hover { text-decoration: none; background: rgb(248 246 239 / 15%) }
+  .footer-links .lang a:hover { text-decoration: none; background: rgb(246 239 227 / 15%) }
   .footer-links .lang a[aria-current]:hover { background: var(--paper) }
   .footer-links a:hover { text-decoration: underline; text-underline-offset: .25em }
 }
@@ -479,7 +480,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
     background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: 15px;
-    box-shadow: 0 16px 42px #26221e1a;
+    box-shadow: 0 16px 42px #5e2a1e1a;
   }
   .site-header nav.open { display: block }
   .site-header nav a { display: block; padding-block: 14px; font-size: 20px }
@@ -523,7 +524,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .site-header { gap: 10px }
   .brand { width: clamp(86px, 24vw, 105px) }
   .locate, .shop { font-size: 14px; padding: .9em 1.1em; gap: .45em }
-  .hero { background: radial-gradient(ellipse 70% 38% at 50% 77%, #ede6d7, transparent 95%) }
+  .hero { background: radial-gradient(ellipse 75% 34% at 50% 78%, #ead9bd, transparent 92%) }
   .hero-inner { display: flex; flex-direction: column; height: auto; max-height: none; padding: 26px 0 22px }
   .intro { text-align: center }
   h1 { font-size: min(17.45vw, 95px); margin-left: 0 }
@@ -717,3 +718,19 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
 @media (max-width: 740px) {
   .teaser .actions { justify-content: center }
 }
+
+/* Contact email in the footer */
+.footer-links .email { opacity: .8 }
+@media (max-width: 740px) {
+  .footer-links a.email { grid-area: 3 / 1; justify-self: start }
+  .legal { grid-area: 4 / 1 / 5 / -1 }
+  .footer-links .lang { grid-area: 5 / 1 / 6 / -1 }
+  .teaser .footer-links .lang { grid-area: 1 / 2 }
+  .teaser .footer-links .legal { grid-area: 4 / 1 }
+}
+
+/* Warm accent: italic words in the dark footer */
+footer h2 em { color: #f2a878 }
+
+/* Icon strip in the brand's deep brick */
+.ribbon { background: var(--ink); color: var(--paper); border-block-color: var(--ink) }
