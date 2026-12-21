@@ -793,3 +793,42 @@ footer h2 em { color: #f2a878 }
 .to-top.shown { opacity: 1; visibility: visible; translate: 0 0 }
 .to-top .icon { width: 1.3em; height: 1.3em }
 @media (hover: hover) { .to-top:hover { background: var(--body) } }
+
+/* Header stays visible and slims down once the page scrolls */
+.site-header {
+  position: fixed;
+  width: auto;
+  padding-inline: max(6.25vw, calc((100vw - 1460px) / 2));
+  margin: 0;
+  transition: height .3s, background-color .3s, translate .35s cubic-bezier(.2,.8,.25,1);
+}
+.site-header .brand { transition: width .3s }
+.site-header .locate, .site-header .shop { transition: font-size .3s, padding .3s, background .2s, color .2s }
+.site-header.compact {
+  height: clamp(62px, 4.6vw, 76px);
+  background: rgb(246 239 227 / 35%);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.site-header.compact .brand { width: clamp(84px, 6.4vw, 106px) }
+.site-header.compact .locate, .site-header.compact .shop { font-size: clamp(14px, 1vw, 16px); padding: .7em 1.15em }
+@media (max-width: 900px) {
+  .site-header { padding-inline: 6.25vw }
+  .site-header.compact { height: 60px }
+  .site-header.compact .brand { width: 78px }
+  .site-header.compact .locate { font-size: 13px; padding: .75em 1em }
+  .site-header nav { left: 6.25vw; right: 6.25vw; width: auto; justify-self: stretch }
+}
+html { scroll-padding-top: clamp(62px, 4.6vw, 76px) }
+.site-header.tucked { translate: 0 -100% }
+.to-top.on-dark { background: var(--paper); color: var(--ink); box-shadow: 0 10px 28px rgb(0 0 0 / 25%) }
+@media (hover: hover) { .to-top.on-dark:hover { background: var(--sand); color: var(--ink) } }
+/* Leave room for the floating button at the end of the footer row */
+@media (min-width: 901px) { .footer-links { padding-right: 200px } }
+@media (max-width: 900px) { footer .footer-links, .teaser footer .footer-links { padding-bottom: 92px } }
+
+/* Over the footer the button widens to show its label */
+.to-top { width: auto; min-width: 3.3em; height: 3.3em; aspect-ratio: auto; padding: 0 1.05em; gap: 0; transition: opacity .25s, translate .25s, visibility .25s, background .2s, gap .3s, padding .3s }
+.to-top-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 15px; transition: max-width .35s cubic-bezier(.2,.8,.25,1) }
+.to-top.expanded { gap: .55em; padding: 0 1.35em 0 1.15em }
+.to-top.expanded .to-top-label { max-width: 10em }

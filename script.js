@@ -206,7 +206,19 @@ scene.addEventListener('pointerleave', () => {
 const toTop = document.querySelector('.to-top');
 if (toTop) {
   toTop.hidden = false;
-  const showToTop = () => toTop.classList.toggle('shown', scrollY > innerHeight * .8);
+  const darkAreas = [...document.querySelectorAll('footer, .ribbon, .about-ribbon')];
+  const showToTop = () => {
+    toTop.classList.toggle('shown', scrollY > innerHeight * .8);
+    // Turn cream while it sits over a brown section, so it stays visible.
+    const button = toTop.getBoundingClientRect();
+    const middle = (button.top + button.bottom) / 2;
+    const over = darkAreas.filter(area => {
+      const box = area.getBoundingClientRect();
+      return middle > box.top && middle < box.bottom;
+    });
+    toTop.classList.toggle('on-dark', over.length > 0);
+    toTop.classList.toggle('expanded', over.some(area => area.matches('footer')));
+  };
   addEventListener('scroll', showToTop, { passive: true });
   showToTop();
   toTop.addEventListener('click', () => {
@@ -214,3 +226,18 @@ if (toTop) {
     document.querySelector('.brand').focus({ preventScroll: true });
   });
 }
+
+// Keep the header visible, and make it slimmer once the page scrolls.
+const header = document.querySelector(".site-header");
+// It hides while scrolling down and comes back as soon as you scroll up.
+let lastScroll = scrollY;
+const compactHeader = () => {
+  const y = Math.max(scrollY, 0);
+  header.classList.toggle("compact", y > 40);
+  const menuOpen = document.querySelector("#navigation").classList.contains("open");
+  if (y > lastScroll + 6 && y > 160 && !menuOpen) header.classList.add("tucked");
+  else if (y < lastScroll - 6 || y <= 160) header.classList.remove("tucked");
+  if (Math.abs(y - lastScroll) > 6) lastScroll = y;
+};
+addEventListener("scroll", compactHeader, { passive: true });
+compactHeader();
