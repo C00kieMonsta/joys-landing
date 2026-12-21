@@ -42,11 +42,25 @@
   </svg>
 
   <a class="skip" href="#contenu">Naar de inhoud</a>
-  <header class="site-header legal-header frame">
+  <header class="site-header frame">
     <a class="brand" href="/nl/" aria-label="Joy’s Kombucha, startpagina">
       <img src="/assets/joys.svg" width="144" height="55" alt="Joy’s Kombucha">
     </a>
-    <a class="back" href="/nl/"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Terug naar de site</a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+      <span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Hoofdmenu">
+      <a href="/nl/#saveurs">Onze smaken</a>
+      <a href="/nl/#kombucha">Kombucha</a>
+      <a href="/nl/ons-verhaal/">Ons verhaal</a>
+      <a href="/nl/#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="pill locate" data-dialog="trouver" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="swap"><span>Waar vind je ons</span><span aria-hidden="true">Het gist nog even…</span></span>
+      </button>
+    </div>
   </header>
 
   <main id="contenu" class="legal-page">
@@ -127,6 +141,19 @@
     </div>
   </footer>
 
+  <dialog id="trouver" aria-labelledby="trouver-title">
+    <form method="dialog"><button class="round close" aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></form>
+    <div class="finder">
+      <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+      <h2 id="trouver-title">Het gist nog even…</h2>
+      <p>We komen begin 2027. Volg ons op Instagram om niets te missen.</p>
+      <a class="pill" href="https://www.instagram.com/joyskombucha/"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Volg @joyskombucha</a>
+    </div>
+  </dialog>
+
+  <button class="round to-top" type="button" aria-label="Naar boven" hidden><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></button>
+
+  <script src="/nav.js" defer></script>
   <script>
     document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
     document.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', () => {

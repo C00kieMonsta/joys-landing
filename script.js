@@ -201,3 +201,16 @@ scene.addEventListener('pointerleave', () => {
   scene.style.removeProperty('--dx');
   scene.style.removeProperty('--dy');
 });
+
+// Floating "back to top" button.
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  toTop.hidden = false;
+  const showToTop = () => toTop.classList.toggle('shown', scrollY > innerHeight * .8);
+  addEventListener('scroll', showToTop, { passive: true });
+  showToTop();
+  toTop.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    document.querySelector('.brand').focus({ preventScroll: true });
+  });
+}

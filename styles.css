@@ -776,3 +776,20 @@ footer h2 em { color: #f2a878 }
 
 /* Icon strip in the brand's deep brick */
 .ribbon { background: var(--ink); color: var(--paper); border-block-color: var(--ink) }
+
+/* Floating "back to top" button */
+.to-top {
+  position: fixed;
+  z-index: 15;
+  right: clamp(16px, 2.2vw, 32px);
+  bottom: clamp(16px, 2.2vw, 32px);
+  font-size: 16px;
+  box-shadow: 0 10px 28px rgb(94 42 30 / 28%);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition: opacity .25s, translate .25s, visibility .25s, background .2s;
+}
+.to-top.shown { opacity: 1; visibility: visible; translate: 0 0 }
+.to-top .icon { width: 1.3em; height: 1.3em }
+@media (hover: hover) { .to-top:hover { background: var(--body) } }

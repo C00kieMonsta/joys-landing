@@ -43,11 +43,25 @@
   </svg>
 
   <a class="skip" href="#contenu">Skip to content</a>
-  <header class="site-header legal-header frame">
+  <header class="site-header frame">
     <a class="brand" href="/en/" aria-label="Joy’s Kombucha, home">
       <img src="/assets/joys.svg" width="144" height="55" alt="Joy’s Kombucha">
     </a>
-    <a class="back" href="/en/"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Back to the site</a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+      <span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="/en/#saveurs">Our flavours</a>
+      <a href="/en/#kombucha">Kombucha</a>
+      <a href="/en/our-story/" aria-current="page">Our story</a>
+      <a href="/en/#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="pill locate" data-dialog="trouver" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="swap"><span>Where to find us</span><span aria-hidden="true">Still fermenting…</span></span>
+      </button>
+    </div>
   </header>
 
   <main id="contenu" class="about-page">
@@ -109,6 +123,19 @@
     </div>
   </footer>
 
+  <dialog id="trouver" aria-labelledby="trouver-title">
+    <form method="dialog"><button class="round close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></form>
+    <div class="finder">
+      <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+      <h2 id="trouver-title">Still fermenting…</h2>
+      <p>We’re arriving in early 2027. Follow us on Instagram so you don’t miss a thing.</p>
+      <a class="pill" href="https://www.instagram.com/joyskombucha/"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Follow @joyskombucha</a>
+    </div>
+  </dialog>
+
+  <button class="round to-top" type="button" aria-label="Back to top" hidden><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></button>
+
+  <script src="/nav.js" defer></script>
   <script>
     document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
     document.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', () => {
