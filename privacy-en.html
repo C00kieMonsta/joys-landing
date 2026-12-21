@@ -111,8 +111,10 @@
       </div>
       <div class="footer-links">
         <a class="brand" href="/en/" aria-label="Joy’s Kombucha, home"><img src="/assets/joys.svg" width="144" height="55" alt="Joy’s Kombucha"></a>
-        <p>© 2026 Joy’s Kombucha</p>
+        <p>© <span class="year">2026</span> Joy’s Kombucha</p>
+        <a class="email" href="mailto:info@joyskombucha.be">info@joyskombucha.be</a>
         <ul class="legal">
+          <li><a href="/en/our-story/">Our story</a></li>
           <li><a href="/en/privacy/">Privacy</a></li>
         </ul>
         <div class="lang" role="group" aria-label="Language">
@@ -126,6 +128,7 @@
   </footer>
 
   <script>
+    document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
     document.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', () => {
       try { localStorage.setItem('joys-lang', link.dataset.lang) } catch (error) {}
     }));

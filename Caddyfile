@@ -10,11 +10,17 @@
 	redir /confidentialite /confidentialite/
 	redir /nl/privacy /nl/privacy/
 	redir /en/privacy /en/privacy/
+	redir /notre-histoire /notre-histoire/
+	redir /nl/ons-verhaal /nl/ons-verhaal/
+	redir /en/our-story /en/our-story/
 	rewrite /nl/ /nl.html
 	rewrite /en/ /en.html
 	rewrite /nl/privacy/ /privacy-nl.html
 	rewrite /en/privacy/ /privacy-en.html
 	rewrite /confidentialite/ /confidentialite.html
+	rewrite /notre-histoire/ /notre-histoire.html
+	rewrite /nl/ons-verhaal/ /ons-verhaal.html
+	rewrite /en/our-story/ /our-story.html
 
 	root * /srv
 	encode gzip zstd

@@ -1,3 +1,6 @@
+// Keep the footer year current.
+document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+
 const assets = new URL('assets/', document.currentScript.src);
 
 // Remember the language a visitor picks.
