@@ -15,11 +15,11 @@
 }
 
 :root {
-  --ink: #5e2a1e;
-  --body: #6e5245;
-  --paper: #f6efe3;
-  --sand: #e9ddc8;
-  --rule: rgb(94 42 30 / 22%);
+  --ink: #e2704f;
+  --body: #4a423c;
+  --paper: #fbf5ef;
+  --sand: #f9e5d9;
+  --rule: rgb(226 112 79 / 25%);
   --header: clamp(90px, 7.8vw, 128px);
   --ribbon: clamp(78px, 6.6vw, 106px);
 }
@@ -62,7 +62,7 @@ h1, h2, h3 {
 }
 h2 { font-size: clamp(50px, 5.65vw, 94px) }
 h1 em, h2 em {
-  color: #c8692f;
+  color: var(--ink);
   font: italic 400 1.15em/.8 "Instrument Serif", Georgia, serif;
   letter-spacing: -.018em;
 }
@@ -131,7 +131,7 @@ h1 em, h2 em {
 /* The cans and ingredients use a shared 700 by 660 coordinate system. */
 .hero {
   padding-top: var(--header);
-  background: radial-gradient(ellipse 40% 60% at 74% 56%, #ead9bd, transparent 90%);
+  background: radial-gradient(ellipse 40% 60% at 74% 56%, #f7dccd, transparent 90%);
   overflow: hidden;
 }
 .hero-inner {
@@ -251,14 +251,14 @@ h1 {
 
 .section { padding-block: clamp(88px, 8.3vw, 145px) }
 .flavours {
-  --bg: #e9ddc8;
+  --bg: #f9e5d9;
   position: relative;
   background: var(--bg);
   transition: background-color .6s;
   overflow: clip;
   touch-action: pan-y pinch-zoom;
 }
-.flavours[data-active="mangue"] { --bg: #ecdacb }
+.flavours[data-active="mangue"] { --bg: #f6e8cf }
 .explorer {
   display: grid;
   grid-template-columns: 35% 36% 29%;
@@ -444,7 +444,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .switcher .round:hover { background: var(--ink); color: var(--paper); border-color: var(--ink) }
   .spin:hover .icon { scale: 1.18 }
   .scene a:is(:hover, :focus-visible) { scale: 1.04; z-index: 3 }
-  .footer-links .lang a:hover { text-decoration: none; background: rgb(246 239 227 / 15%) }
+  .footer-links .lang a:hover { text-decoration: none; background: rgb(251 245 239 / 15%) }
   .footer-links .lang a[aria-current]:hover { background: var(--paper) }
   .footer-links a:hover { text-decoration: underline; text-underline-offset: .25em }
 }
@@ -480,7 +480,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
     background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: 15px;
-    box-shadow: 0 16px 42px #5e2a1e1a;
+    box-shadow: 0 16px 42px #2b24201a;
   }
   .site-header nav.open { display: block }
   .site-header nav a { display: block; padding-block: 14px; font-size: 20px }
@@ -524,7 +524,7 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
   .site-header { gap: 10px }
   .brand { width: clamp(86px, 24vw, 105px) }
   .locate, .shop { font-size: 14px; padding: .9em 1.1em; gap: .45em }
-  .hero { background: radial-gradient(ellipse 75% 34% at 50% 78%, #ead9bd, transparent 92%) }
+  .hero { background: radial-gradient(ellipse 75% 34% at 50% 78%, #f7dccd, transparent 92%) }
   .hero-inner { display: flex; flex-direction: column; height: auto; max-height: none; padding: 26px 0 22px }
   .intro { text-align: center }
   h1 { font-size: min(17.45vw, 95px); margin-left: 0 }
@@ -747,8 +747,8 @@ dialog::backdrop { background: rgb(32 28 24 / 42%); backdrop-filter: blur(5px) }
 .about-name > p { max-width: 30em; margin: 1.2em auto 0; color: var(--body); font-size: clamp(17px, 1.36vw, 22px); text-wrap: balance }
 .about-name strong { color: var(--ink); font-weight: 650 }
 .about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: clamp(56px, 6vw, 100px) 0; list-style: none }
-.about-values li { padding: clamp(28px, 2.6vw, 44px); border-radius: 16px; background: #efe4d1 }
-.about-values li:nth-child(2) { background: #f0dfd2 }
+.about-values li { padding: clamp(28px, 2.6vw, 44px); border-radius: 16px; background: #f9e5d9 }
+.about-values li:nth-child(2) { background: #f6e8cf }
 .about-values li:nth-child(3) { background: var(--sand) }
 .about-values .n { font: italic 400 clamp(48px, 4.4vw, 72px)/1 "Instrument Serif", Georgia, serif }
 .about-values h3 { margin-top: .9em; font-size: clamp(26px, 2.2vw, 36px) }
@@ -784,7 +784,7 @@ footer h2 em { color: #f2a878 }
   right: clamp(16px, 2.2vw, 32px);
   bottom: clamp(16px, 2.2vw, 32px);
   font-size: 16px;
-  box-shadow: 0 10px 28px rgb(94 42 30 / 28%);
+  box-shadow: 0 10px 28px rgb(226 112 79 / 30%);
   opacity: 0;
   visibility: hidden;
   translate: 0 12px;
@@ -806,7 +806,7 @@ footer h2 em { color: #f2a878 }
 .site-header .locate, .site-header .shop { transition: font-size .3s, padding .3s, background .2s, color .2s }
 .site-header.compact {
   height: clamp(62px, 4.6vw, 76px);
-  background: rgb(246 239 227 / 35%);
+  background: rgb(251 245 239 / 35%);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
 }
@@ -832,3 +832,12 @@ html { scroll-padding-top: clamp(62px, 4.6vw, 76px) }
 .to-top-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 15px; transition: max-width .35s cubic-bezier(.2,.8,.25,1) }
 .to-top.expanded { gap: .55em; padding: 0 1.35em 0 1.15em }
 .to-top.expanded .to-top-label { max-width: 10em }
+
+/* Orange accents, charcoal text */
+body, h1, h2, h3, .site-header nav a, .qualities, .answers, .questions { color: #2b2420 }
+.ribbon, .ribbon .qualities, footer, footer h2 { color: var(--paper) }
+footer h2 em { color: #2b2420 }
+.hero h1, .about-intro h1, .legal-page h1 { color: #2b2420 }
+.hero h1 em, .about-intro h1 em, .legal-page h1 em { color: var(--ink) }
+.site-header .menu span { background: #2b2420 }
+.legal-page h2, .legal-page .lead { color: #2b2420 }
